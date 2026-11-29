@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { ErrorMessage } from './components/ErrorMessage';
+import { LeadForm } from './components/LeadForm';
 import { LeadsTable } from './components/LeadsTable';
 import { Pagination } from './components/Pagination';
 import { StatusFilter } from './components/StatusFilter';
 import { useLeads } from './hooks/useLeads';
-import type { StatusLead } from './types/lead';
+import { createLead } from './services/leadsApi';
+import type { NovoLead, StatusLead } from './types/lead';
 import './App.css';
 
 export default function App() {
@@ -12,18 +14,27 @@ export default function App() {
   const [status, setStatus] = useState<StatusLead | undefined>(undefined);
   const { data, isLoading, error, retry } = useLeads(page, status);
 
-  // Os dois set... no mesmo handler: o React agrupa e faz uma só renderização.
   function handleStatusChange(next: StatusLead | undefined) {
     setStatus(next);
     setPage(1);
   }
 
+  async function handleCreate(lead: NovoLead) {
+    await createLead(lead); 
+    setPage(1);
+    retry();
+  }
+
   return (
     <main className="container">
-      <header className="toolbar">
-        <h1>Leads</h1>
+      <h1>Leads</h1>
+
+      <LeadForm onSubmit={handleCreate} />
+
+      <div className="toolbar">
+        <h2>Lista</h2>
         <StatusFilter value={status} onChange={handleStatusChange} />
-      </header>
+      </div>
 
       {error && <ErrorMessage message={error.message} onRetry={retry} />}
 

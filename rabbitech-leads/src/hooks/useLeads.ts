@@ -4,7 +4,7 @@ import type { LeadsPage, StatusLead } from '../types/lead';
 
 interface State {
   key: string;
-  status: StatusLead | undefined; // NOVO: filtro a que estes dados pertencem
+  status: StatusLead | undefined; // Filtro/Tipo dos dados
   data: LeadsPage | null;
   error: ApiError | null;
 }
@@ -48,7 +48,6 @@ export function useLeads(page: number, status: StatusLead | undefined) {
   const isLoading = state.key !== requestKey;
 
   return {
-  // Só reaproveita a lista anterior se for do mesmo filtro.
   data: state.status === status ? state.data : null,
   isLoading,
   error: isLoading ? null : state.error,
