@@ -20,7 +20,8 @@ export default function App() {
   }
 
   async function handleCreate(lead: NovoLead) {
-    await createLead(lead); 
+    await createLead(lead);
+    setStatus(undefined); // NOVO: garante que o lead recém-criado fique visível
     setPage(1);
     retry();
   }

@@ -26,8 +26,9 @@ export function LeadForm({ onSubmit }: LeadFormProps) {
       const { value } = event.target;
       setValues((current) => ({ ...current, [field]: value }));
       setErrors((current) => ({ ...current, [field]: undefined }));
+      setServerError(null); // NOVO: a mensagem do servidor ficou desatualizada
       setSuccess(false);
-    };
+};
   }
 
 
@@ -65,6 +66,7 @@ export function LeadForm({ onSubmit }: LeadFormProps) {
       setIsSubmitting(false);
     }
   }
+
 
   return (
     <form className="lead-form" onSubmit={handleSubmit} noValidate>
