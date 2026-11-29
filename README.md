@@ -1,0 +1,131 @@
+# RabbITech: cadastro e listagem de leads
+
+Tela de cadastro e listagem de leads (React 19 + Vite + TypeScript) que consome a API HTTP fornecida em `rabbitech-api/`. Teste técnico da Semana 2 do processo seletivo.
+
+## Estrutura do repositório
+
+```
+rabbitech/
+├── rabbitech-api/      # API fornecida (sem alterações)
+└── rabbitech-leads/    # Front-end (React 19 + Vite + TypeScript)
+    └── src/
+        ├── types/lead.ts            # Lead, LeadsPage, NovoLead, ORIGENS, STATUS
+        ├── services/leadsApi.ts     # único lugar que faz HTTP; ApiError
+        ├── hooks/useLeads.ts        # carregando, erro, retry, anti-corrida
+        ├── utils/validateLead.ts    # validação pura do formulário
+        └── components/
+            ├── LeadForm.tsx         # formulário de cadastro
+            ├── FormField.tsx        # rótulo + campo + mensagem de erro
+            ├── LeadsTable.tsx       # tabela de leads
+            ├── Pagination.tsx       # Anterior / Próxima
+            ├── StatusFilter.tsx     # filtro por status
+            └── ErrorMessage.tsx     # erro com botão opcional de tentar de novo
+```
+
+## Como executar
+
+Requisitos: Node >= 20.19.0 e npm.
+
+São necessários **dois terminais**.
+
+**Terminal 1: API** (sem dependências, não precisa de `npm install`)
+
+```bash
+cd rabbitech-api
+node src/server.js
+```
+
+Sobe em `http://localhost:3001`. Ela é lenta (300 a 800 ms) e falha em ~10% das chamadas de propósito.
+
+**Terminal 2: front-end**
+
+```bash
+cd rabbitech-leads
+npm install
+npm run dev
+```
+
+Abra `http://localhost:5173`.
+
+Outros comandos, dentro de `rabbitech-leads/`:
+
+```bash
+npm run build   # checagem de tipos (tsc) + build de produção
+npm run lint    # ESLint
+```
+
+Para depurar sem as falhas aleatórias da API: `npm run start:estavel` dentro de `rabbitech-api/` (no Windows, defina a variável `FAIL_RATE=0` antes de `node src/server.js`). A tela foi desenvolvida e validada com a API em modo padrão.
+
+## Funcionalidades
+
+- Listagem paginada no servidor (`page` e `limit=10`).
+- Filtro por status aplicado no servidor; ao trocar o filtro, volta para a página 1.
+- Estados de carregando, erro e "tentar de novo".
+- Cadastro de lead com validação de campos obrigatórios e formato de e-mail.
+- Mensagem de erro devolvida pela API (400) exibida ao usuário.
+
+## Decisões técnicas
+
+**Sem bibliotecas além das do template.** A especificação não pede nenhuma, e cada dependência extra seria uma decisão a justificar. Estilização com CSS puro em um único arquivo.
+
+**Camada de API isolada (`services/leadsApi.ts`).** Os componentes nunca chamam `fetch`. A função `request` trata os três tipos de falha da mesma forma: erro de negócio (400), erro do servidor (500) e servidor inalcançável (o `fetch` lança exceção, sem envelope). Todos viram um `ApiError` com `message`, `status` e `code`, e a mensagem do servidor chega intacta até a tela. Um cancelamento (`AbortError`) é repassado sem conversão, porque é intencional e não deve virar tela de erro.
+
+**Tipos a partir de uma fonte única.** `ORIGENS` e `STATUS` são arrays `as const`; os tipos `Origem` e `StatusLead` derivam deles e os mesmos arrays alimentam os `<select>`. Para converter a `string` de um `<select>` no tipo correto, usei `ORIGENS.find(...)` e `STATUS.find(...)` em vez de `as`, assim o valor é checado de verdade. Os únicos `as` do projeto estão em `leadsApi.ts`, ao ler o JSON da rede, que chega sem tipo garantido (confiamos no contrato do README da API; validar em runtime com uma biblioteca como o Zod seria uma melhoria possível).
+
+**Corrida de requisições (`useLeads`).** O `useEffect` cria um `AbortController` por requisição e o cleanup cancela a anterior quando `page`, `status` ou a tentativa mudam. Há ainda uma checagem `signal.aborted` antes de gravar o resultado, para o caso de uma resposta que já chegou mas cujo callback ainda não rodou. Cada resultado guardado carrega a chave da consulta que o gerou.
+
+**`isLoading` é derivado, não armazenado.** Carregando = a chave do último resultado guardado difere da chave da consulta atual. Evita um estado booleano que poderia ficar dessincronizado e evita chamar `setState` de forma síncrona dentro do effect.
+
+**A lista não pisca vazia.** Ao trocar de **página**, os dados anteriores permanecem na tela, esmaecidos, com "Atualizando...". Ao trocar de **filtro**, o hook não devolve os dados antigos (eles são de outro filtro) e a tela mostra "Carregando...", cumprindo o critério de nunca exibir o resultado de uma consulta anterior.
+
+**Voltar para a página 1 no mesmo evento.** `setStatus` e `setPage(1)` são chamados no mesmo handler, e o React os agrupa em uma única renderização. Resetar a página num `useEffect` causaria uma requisição desnecessária com `page` antigo e `status` novo.
+
+**Formulário com campos controlados e `onSubmit`.** Optei por isso em vez das *form actions* do React 19, que limpam os campos automaticamente ao fim da action: aqui eu decido quando limpar, e só limpo em caso de sucesso (201). Em qualquer falha (400, 500 ou rede) os valores digitados são mantidos. Durante o envio, um `<fieldset disabled>` impede edição e duplo envio.
+
+**Validação.** Função pura (`validateLead`), fora do componente. Usa o mesmo regex de e-mail do servidor, para que o que o formulário aceita o servidor também aceite. Nome e telefone usam `trim()` e são obrigatórios; telefone sem máscara, porque o servidor só exige que não esteja vazio. O erro de um campo some quando o usuário volta a digitar nele, assim como a mensagem do servidor. O e-mail duplicado só é detectável pelo servidor e aparece como mensagem do 400.
+
+**Após cadastrar,** a lista volta para a página 1 e é recarregada, já que o lead novo é o mais recente. [PREENCHER: se aplicou o "Ajuste 2", acrescente: "O filtro também volta para 'Todos', porque o lead nasce com status 'Novo' e ficaria invisível sob outro filtro." Se não aplicou, apague esta observação.]
+
+**Acessibilidade básica.** `label` ligado ao campo, `aria-invalid` e `aria-describedby` nos campos com erro, `role="alert"` nas mensagens de erro e `role="status"` nos indicadores de carregamento.
+
+## Limitações e possíveis melhorias
+
+- Sem testes automatizados; a verificação foi manual (cenários descritos abaixo).
+- Respostas da API não são validadas em runtime (ver nota sobre `as`).
+- Sem cache entre páginas; cada navegação consulta a API.
+- Sem *debounce* no filtro: não é necessário, porque o filtro é um `<select>` e as consultas antigas são canceladas.
+
+## Como verifiquei
+
+Com a API em modo padrão (latência e 10% de falhas):
+
+- Envio do formulário vazio e com e-mails inválidos (`abc`, `abc@`, `a@b.c`): erros na tela e nenhum POST.
+- Cadastro válido, e-mail duplicado (mensagem do servidor exibida, campos mantidos), falha 500 forçada com `FAIL_RATE=1` e API desligada (campos mantidos nos três casos).
+- Troca rápida do filtro com o teclado: no Network do navegador as requisições antigas aparecem como canceladas e a tela final bate com o filtro escolhido.
+- [PREENCHER, se fez o experimento: "Removendo temporariamente o cancelamento e a checagem `aborted`, reproduzi o bug: a tela chegou a mostrar leads de um status diferente do selecionado."]
+- Paginação até a última página, botões desabilitados nos limites, erro 500 ocasional com "tentar de novo".
+- Clone limpo do repositório seguido de `npm install` e `npm run build`.
+
+## Uso de IA
+
+**Ferramentas:** Claude (Anthropic), em conversa de chat. [PREENCHER: acrescente qualquer outra ferramenta que tenha usado, ou remova esta observação.]
+
+**Em quais partes:**
+
+- Entender conceitos de front-end que eu não dominava (estado, efeitos, cancelamento de requisições, campos controlados).
+- Ler o contrato da API a partir do README e do código-fonte dela.
+- Planejar as etapas do trabalho e os commits.
+- Escrever uma primeira versão do código de cada etapa, que depois executei, testei no navegador e revisei.
+- Esboçar este README.
+
+[PREENCHER: ajuste este bloco ao que realmente aconteceu. Se você escreveu ou modificou trechos por conta própria, diga quais. A seção precisa condizer com o trabalho entregue.]
+
+**Sugestão que recusei ou corrigi, e por quê:**
+
+[PREENCHER com UM caso real seu, em 3 ou 4 frases: o que a IA sugeriu, o que você fez de diferente e o motivo. Escreva com suas palavras e só inclua algo que você consiga explicar em entrevista.]
+
+**O que decidi e sei justificar:** a escolha de não usar bibliotecas extras, o uso de `AbortController` em vez de uma biblioteca de dados, os campos controlados em vez de *form actions*, o isolamento do HTTP em `services/` e o cálculo de `isLoading` por derivação.
+
+## Histórico de commits
+
+Os commits seguem as etapas do trabalho: setup, tipos e camada de API, hook `useLeads`, listagem e paginação, filtro por status, formulário com validação e revisão dos estados de erro, e este README. Veja com `git log --oneline`.
