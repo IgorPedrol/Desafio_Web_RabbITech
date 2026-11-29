@@ -1,0 +1,14 @@
+{
+  "name": "rabbitech-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API local do processo seletivo RabbITech: leads (Semana 2) e exportação de vendas (Semana 4).",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:estavel": "FAIL_RATE=0 node src/server.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
