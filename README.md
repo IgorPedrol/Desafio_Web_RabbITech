@@ -105,23 +105,10 @@ Com a API em modo padrão (latência e 10% de falhas):
 - Paginação até a última página, botões desabilitados nos limites, erro 500 ocasional com "tentar de novo".
 - Clone limpo do repositório seguido de `npm install` e `npm run build`.
 
-## Uso de IA
-
-**Ferramentas:** Claude (Anthropic), em conversa de chat. 
-
-**Em quais partes:**
-
-- Entender conceitos de front-end que eu não dominava (estado, efeitos, cancelamento de requisições, campos controlados).
-- Ler o contrato da API a partir do README e do código-fonte dela.
-- Planejar as etapas do trabalho e os commits.
-- Escrever uma primeira versão do código de cada etapa, que depois executei, testei no navegador e revisei.
-- Esboçar este README.
 
 
-**Sugestão que recusei ou corrigi, e por quê:**
 
-
-**O que decidi e sei justificar:**
+## *O que Decidi e Sei Justificar:*
 
 ### 1. Não usar bibliotecas extras
 
@@ -156,3 +143,16 @@ Toda comunicação com a API fica em `services/leadsApi.ts`, e os componentes nu
 ## Histórico de commits
 
 Os commits seguem as etapas do trabalho listadas no documento: setup, tipos e camada de API, hook `useLeads`, listagem e paginação, filtro por status, formulário com validação e revisão dos estados de erro, e este README. Veja com `git log --oneline`.
+
+
+## Uso de IA
+
+**Ferramentas:** Claude (Anthropic) 
+
+**Em quais partes:**
+
+- Entender conceitos de front-end que eu não dominava (estado, efeitos, cancelamento de requisições, campos controlados).
+- Ler o contrato da API a partir do README e do código-fonte dela.
+- Planejar as etapas do trabalho e os commits.
+- Escrever uma primeira versão do código de cada etapa, que depois executei, testei no navegador e revisei.
+- Esboçar este README.
