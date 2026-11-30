@@ -1,7 +1,12 @@
 .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   padding: 14px 24px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--color-nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
@@ -13,21 +18,21 @@
 
 .summary {
   margin: 0 0 8px;
-  font-size: 14px;
-  color: var(--muted);
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
 }
 
 .loading,
 .empty {
   padding: 24px;
   text-align: center;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
 .table-wrapper {
   overflow-x: auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   transition: opacity 0.15s;
 }
@@ -39,7 +44,7 @@
 .leads-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--fs-base);
 }
 
 .leads-table th,
@@ -47,38 +52,40 @@
   padding: 10px 12px;
   text-align: left;
   white-space: nowrap;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .leads-table th {
-  background: var(--bg);
+  background: var(--color-thumb-bg);
+  color: var(--color-text-secondary);
   font-weight: 600;
 }
 
 .leads-table tbody tr:hover {
-  background: var(--row-hover);
+  background: var(--color-row-hover);
 }
 
 .badge {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 12px;
-  background: var(--border);
+  font-size: var(--fs-xs);
+  background: var(--color-thumb-bg);
+  color: var(--color-text-secondary);
 }
 
 .badge[data-status='Novo'] {
   background: var(--status-novo-bg);
-  color: var(--status-novo-text);
+  color: var(--status-novo);
 }
 
 .badge[data-status='Em contato'] {
   background: var(--status-contato-bg);
-  color: var(--status-contato-text);
+  color: var(--status-contato);
 }
 
 .badge[data-status='Convertido'] {
   background: var(--status-convertido-bg);
-  color: var(--status-convertido-text);
+  color: var(--status-convertido);
 }
 
 .pagination {
@@ -87,20 +94,21 @@
   justify-content: center;
   gap: 16px;
   margin-top: 16px;
+  color: var(--color-text-secondary);
 }
 
 button {
   padding: 8px 14px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--color-thumb-bg);
+  color: var(--color-text-primary);
   font: inherit;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
-  background: var(--row-hover);
+  background: var(--color-hover);
 }
 
 button:disabled {
@@ -110,10 +118,10 @@ button:disabled {
 
 .error {
   padding: 16px;
-  border: 1px solid var(--danger-border);
+  border: 1px solid var(--color-error-border);
   border-radius: 8px;
-  background: var(--danger-bg);
-  color: var(--danger);
+  background: var(--color-error-bg);
+  color: var(--color-error);
 }
 
 .error p {
@@ -130,35 +138,37 @@ button:disabled {
 
 .toolbar h2 {
   margin: 0;
+  font-size: var(--fs-xl);
 }
 
 .filter {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--fs-base);
+  color: var(--color-text-secondary);
 }
 
 .filter select {
   padding: 8px 10px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--color-thumb-bg);
+  color: var(--color-text-primary);
   font: inherit;
 }
 
 .lead-form {
   margin-bottom: 32px;
   padding: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
 }
 
 .lead-form h2 {
   margin: 0 0 16px;
-  font-size: 18px;
+  font-size: var(--fs-xl);
 }
 
 .lead-form fieldset {
@@ -179,40 +189,43 @@ button:disabled {
 }
 
 .field label {
-  font-size: 14px;
+  font-size: var(--fs-base);
   font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
 .field input,
 .field select {
   padding: 8px 10px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--color-thumb-bg);
+  color: var(--color-text-primary);
   font: inherit;
 }
 
 .field [aria-invalid='true'] {
-  border-color: var(--danger);
+  border-color: var(--color-error);
 }
 
 .field-error {
   margin: 0;
-  font-size: 13px;
-  color: var(--danger);
+  font-size: var(--fs-sm);
+  color: var(--color-error);
 }
 
 .lead-form button[type='submit'] {
   grid-column: 1 / -1;
   justify-self: start;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--gradient-light);
+  border-color: transparent;
+  color: var(--color-bg);
+  font-weight: 600;
 }
 
 .lead-form button[type='submit']:hover:not(:disabled) {
-  background: var(--accent-hover);
+  background: var(--gradient-light);
+  filter: brightness(1.08);
 }
 
 .lead-form .error,
@@ -222,8 +235,8 @@ button:disabled {
 
 .success {
   padding: 12px 16px;
-  border: 1px solid var(--success-border);
+  border: 1px solid var(--color-success-border);
   border-radius: 8px;
-  background: var(--success-bg);
-  color: var(--success);
+  background: var(--color-success-bg);
+  color: var(--color-success);
 }

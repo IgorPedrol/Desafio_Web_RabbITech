@@ -1,33 +1,53 @@
 :root {
-  --ink: #17263b;
-  --bg: #f4f6f8;
-  --surface: #ffffff;
-  --border: #d8dee6;
-  --border-strong: #b8c2cf;
-  --muted: #5b6b7f;
-  --row-hover: #eef4f6;
+  /* O tema é escuro: faz inputs, selects e barras de rolagem nativos combinarem. */
+  color-scheme: dark;
 
-  --accent: #0e7c86;
-  --accent-hover: #0a646c;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 
-  --danger: #9b1c1c;
-  --danger-bg: #fdecec;
-  --danger-border: #f5c2c2;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.875rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
 
-  --success: #14633a;
-  --success-bg: #d5f0e0;
-  --success-border: #a7dcc0;
+  /* Paleta do site da RabbITech */
+  --color-bg: #0a0b13;
+  --color-nav-bg: rgba(10, 11, 19, 0.72);
+  --color-card-bg: #12141d;
+  --color-thumb-bg: #171a24;
+  --color-border: rgba(141, 153, 168, 0.16);
+  --color-border-strong: rgba(182, 192, 204, 0.32);
+  --color-text-primary: #e9ebee;
+  --color-text-secondary: #b6c0cc;
+  --color-text-muted: #8d99a8;
+  --color-placeholder: #6a7078;
+  --gradient-light: linear-gradient(165deg, #f2f3f4 0%, #d9d9d9 55%, #aab2bd 100%);
 
-  --status-novo-bg: #dce9fb;
-  --status-novo-text: #1e4e9c;
-  --status-contato-bg: #fdefc8;
-  --status-contato-text: #7a4b00;
-  --status-convertido-bg: #d5f0e0;
-  --status-convertido-text: #14633a;
+  /* Derivadas da paleta, para hover e feedback */
+  --color-row-hover: rgba(141, 153, 168, 0.08);
+  --color-hover: rgba(141, 153, 168, 0.16);
 
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: var(--ink);
-  background: var(--bg);
+  --color-error: #e5a3a3;
+  --color-error-bg: rgba(229, 163, 163, 0.1);
+  --color-error-border: rgba(229, 163, 163, 0.3);
+
+  --color-success: #9fd6b5;
+  --color-success-bg: rgba(159, 214, 181, 0.1);
+  --color-success-border: rgba(159, 214, 181, 0.3);
+
+  --status-novo: #8db4e8;
+  --status-novo-bg: rgba(141, 180, 232, 0.14);
+  --status-contato: #e6c37a;
+  --status-contato-bg: rgba(230, 195, 122, 0.14);
+  --status-convertido: #9fd6b5;
+  --status-convertido-bg: rgba(159, 214, 181, 0.14);
+
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg);
 }
 
 * {
@@ -38,7 +58,20 @@ body {
   margin: 0;
 }
 
+h1,
+h2 {
+  font-family: var(--font-display);
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+}
+
+::placeholder {
+  color: var(--color-placeholder);
+}
+
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--color-text-secondary);
   outline-offset: 2px;
 }
