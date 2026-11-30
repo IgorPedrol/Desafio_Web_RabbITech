@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { ORIGENS, type NovoLead } from '../types/lead';
+import { formatTelefone } from '../utils/formatTelefone';
 import {
   validateLead,
   type FormErrors,
@@ -14,6 +15,11 @@ interface LeadFormProps {
 
 const INITIAL_VALUES: FormValues = { nome: '', email: '', telefone: '', origem: '' };
 
+// Transformações aplicadas ao valor digitado, por campo.
+const FORMATTERS: Partial<Record<keyof FormValues, (value: string) => string>> = {
+  telefone: formatTelefone,
+};
+
 export function LeadForm({ onSubmit }: LeadFormProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -23,15 +29,16 @@ export function LeadForm({ onSubmit }: LeadFormProps) {
 
   function handleChange(field: keyof FormValues) {
     return (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-      const { value } = event.target;
+      const raw = event.target.value;
+      const value = FORMATTERS[field]?.(raw) ?? raw; // aplica a máscara, se houver
       setValues((current) => ({ ...current, [field]: value }));
       setErrors((current) => ({ ...current, [field]: undefined }));
-      setServerError(null); // NOVO: a mensagem do servidor ficou desatualizada
+      setServerError(null); // a mensagem do servidor ficou desatualizada
       setSuccess(false);
-};
+    };
   }
 
-
+  // Props comuns a todos os campos: valor, mudança e atributos de acessibilidade.
   function fieldProps(field: keyof FormValues) {
     const error = errors[field];
     return {
@@ -42,7 +49,6 @@ export function LeadForm({ onSubmit }: LeadFormProps) {
       'aria-describedby': error ? `lead-${field}-error` : undefined,
     };
   }
-
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,6 +65,7 @@ export function LeadForm({ onSubmit }: LeadFormProps) {
       setValues(INITIAL_VALUES); // só limpa em caso de sucesso
       setSuccess(true);
     } catch (err) {
+      // Os valores digitados ficam intactos.
       setServerError(
         err instanceof Error ? err.message : 'Erro inesperado. Tente novamente.',
       );
@@ -66,7 +73,6 @@ export function LeadForm({ onSubmit }: LeadFormProps) {
       setIsSubmitting(false);
     }
   }
-
 
   return (
     <form className="lead-form" onSubmit={handleSubmit} noValidate>
@@ -84,6 +90,8 @@ export function LeadForm({ onSubmit }: LeadFormProps) {
         <FormField id="lead-telefone" label="Telefone" error={errors.telefone}>
           <input
             type="tel"
+            inputMode="tel"
+            maxLength={15}
             autoComplete="off"
             placeholder="(11) 91234-5678"
             {...fieldProps('telefone')}
