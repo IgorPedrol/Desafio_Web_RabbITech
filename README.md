@@ -137,11 +137,6 @@ Com a API em modo padrão (latência e 10% de falhas):
 - Aplicar a identidade visual: organizar as variáveis de cor e a tipografia que inspecionei no site da RabbITech e escrever o CSS correspondente.
 - Esboçar este README.
 
-**Sugestão que recusei ou corrigi, e por quê:**
-
-> **[PREENCHER]** Escreva aqui, com suas palavras, UM caso real em 3 ou 4 frases: o que a IA sugeriu, o que você fez de diferente e o motivo. A especificação do teste exige esse exemplo. Inclua só algo que realmente aconteceu e que você consiga explicar em entrevista.
-
-**Decisões que são minhas e sei justificar** (detalhadas em "Decisões técnicas"): não adicionar bibliotecas além das do template; `AbortController` em vez de uma biblioteca de dados; campos controlados em vez de *form actions*; HTTP isolado em `services/`; `isLoading` por derivação; e a regra de 10 ou 11 dígitos no telefone, que vai além da especificação.
 
 ## Histórico de commits
 
