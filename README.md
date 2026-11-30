@@ -2,6 +2,9 @@
 
 Tela de cadastro e listagem de leads (React 19 + Vite + TypeScript) que consome a API HTTP fornecida em `rabbitech-api/`. Teste técnico da Semana 2 do processo seletivo.
 
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/165c6a14-2211-4183-a266-0f9e54e582ae" />
+
+
 ## Estrutura do repositório
 
 ```
