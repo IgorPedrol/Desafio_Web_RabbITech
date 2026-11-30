@@ -1,3 +1,10 @@
+.app-header {
+  padding: 14px 24px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
 .container {
   max-width: 960px;
   margin: 0 auto;
@@ -7,20 +14,20 @@
 .summary {
   margin: 0 0 8px;
   font-size: 14px;
-  color: #6b7280;
+  color: var(--muted);
 }
 
 .loading,
 .empty {
   padding: 24px;
   text-align: center;
-  color: #6b7280;
+  color: var(--muted);
 }
 
 .table-wrapper {
   overflow-x: auto;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
   transition: opacity 0.15s;
 }
@@ -40,34 +47,38 @@
   padding: 10px 12px;
   text-align: left;
   white-space: nowrap;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border);
 }
 
 .leads-table th {
-  background: #f9fafb;
+  background: var(--bg);
   font-weight: 600;
+}
+
+.leads-table tbody tr:hover {
+  background: var(--row-hover);
 }
 
 .badge {
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 12px;
-  background: #e5e7eb;
+  background: var(--border);
 }
 
 .badge[data-status='Novo'] {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--status-novo-bg);
+  color: var(--status-novo-text);
 }
 
 .badge[data-status='Em contato'] {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--status-contato-bg);
+  color: var(--status-contato-text);
 }
 
 .badge[data-status='Convertido'] {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--status-convertido-bg);
+  color: var(--status-convertido-text);
 }
 
 .pagination {
@@ -80,15 +91,16 @@
 
 button {
   padding: 8px 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
-  background: #f3f4f6;
+  background: var(--row-hover);
 }
 
 button:disabled {
@@ -98,10 +110,10 @@ button:disabled {
 
 .error {
   padding: 16px;
-  border: 1px solid #fecaca;
+  border: 1px solid var(--danger-border);
   border-radius: 8px;
-  background: #fef2f2;
-  color: #991b1b;
+  background: var(--danger-bg);
+  color: var(--danger);
 }
 
 .error p {
@@ -120,7 +132,6 @@ button:disabled {
   margin: 0;
 }
 
-
 .filter {
   display: flex;
   align-items: center;
@@ -130,17 +141,18 @@ button:disabled {
 
 .filter select {
   padding: 8px 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
 }
 
 .lead-form {
   margin-bottom: 32px;
   padding: 16px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 
@@ -174,32 +186,33 @@ button:disabled {
 .field input,
 .field select {
   padding: 8px 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
 }
 
 .field [aria-invalid='true'] {
-  border-color: #dc2626;
+  border-color: var(--danger);
 }
 
 .field-error {
   margin: 0;
   font-size: 13px;
-  color: #b91c1c;
+  color: var(--danger);
 }
 
 .lead-form button[type='submit'] {
   grid-column: 1 / -1;
   justify-self: start;
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
 .lead-form button[type='submit']:hover:not(:disabled) {
-  background: #1e40af;
+  background: var(--accent-hover);
 }
 
 .lead-form .error,
@@ -209,8 +222,8 @@ button:disabled {
 
 .success {
   padding: 12px 16px;
-  border: 1px solid #a7f3d0;
+  border: 1px solid var(--success-border);
   border-radius: 8px;
-  background: #ecfdf5;
-  color: #065f46;
+  background: var(--success-bg);
+  color: var(--success);
 }
