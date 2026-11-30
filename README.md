@@ -13,6 +13,8 @@ rabbitech/
         ├── services/leadsApi.ts     # único lugar que faz HTTP; ApiError
         ├── hooks/useLeads.ts        # carregando, erro, retry, anti-corrida
         ├── utils/validateLead.ts    # validação pura do formulário
+        ├── utils/validateLead.ts    # validação pura do formulário
+        ├── utils/formatTelefone.ts  # máscara de telefone
         └── components/
             ├── LeadForm.tsx         # formulário de cadastro
             ├── FormField.tsx        # rótulo + campo + mensagem de erro
@@ -82,7 +84,9 @@ Para depurar sem as falhas aleatórias da API: `npm run start:estavel` dentro de
 
 **Formulário com campos controlados e `onSubmit`.** Optei por isso em vez das *form actions* do React 19, que limpam os campos automaticamente ao fim da action: aqui eu decido quando limpar, e só limpo em caso de sucesso (201). Em qualquer falha (400, 500 ou rede) os valores digitados são mantidos. Durante o envio, um `<fieldset disabled>` impede edição e duplo envio.
 
-**Validação.** Função pura (`validateLead`), fora do componente. Usa o mesmo regex de e-mail do servidor, para que o que o formulário aceita o servidor também aceite. Nome e telefone usam `trim()` e são obrigatórios; telefone sem máscara, porque o servidor só exige que não esteja vazio. O erro de um campo some quando o usuário volta a digitar nele, assim como a mensagem do servidor. O e-mail duplicado só é detectável pelo servidor e aparece como mensagem do 400.
+**Validação.** Função pura (`validateLead`), fora do componente. Usa o mesmo regex de e-mail do servidor, para que o que o formulário aceita o servidor também aceite. Nome e telefone usam `trim()` e são obrigatórios. O telefone exige 10 ou 11 dígitos (DDD + número), uma regra do front além da especificação, adotada para não aceitar números incompletos que a máscara permitiria digitar. O erro de um campo some quando o usuário volta a digitar nele, assim como a mensagem do servidor. O e-mail duplicado só é detectável pelo servidor e aparece como mensagem do 400.
+
+**Máscara de telefone.** O campo formata o número enquanto o usuário digita, no padrão brasileiro `(11) 91234-5678` (celular) ou `(11) 1234-5678` (fixo), por meio de uma função pura (`utils/formatTelefone.ts`) aplicada no `onChange`. Isso só é possível porque os campos são controlados: o valor é transformado antes de ser guardado no estado. Sem biblioteca externa, já que a regra cabe em poucas linhas. O formato é o mesmo dos leads já existentes na API. Limitação conhecida: ao editar no meio do número, o cursor pula para o final.
 
 **Após cadastrar,** a lista volta para a página 1 e é recarregada, já que o lead novo é o mais recente. "O filtro também volta para 'Todos', porque o lead nasce com status 'Novo' e ficaria invisível sob outro filtro."
 
@@ -103,6 +107,7 @@ Com a API em modo padrão (latência e 10% de falhas):
 - Cadastro válido, e-mail duplicado (mensagem do servidor exibida, campos mantidos), falha 500 forçada com `FAIL_RATE=1` e API desligada (campos mantidos nos três casos).
 - Troca rápida do filtro com o teclado: no Network do navegador as requisições antigas aparecem como canceladas e a tela final bate com o filtro escolhido.
 - Paginação até a última página, botões desabilitados nos limites, erro 500 ocasional com "tentar de novo".
+- Máscara de telefone: digitação de 10 e 11 dígitos, letras e símbolos ignorados, texto colado com formatos diferentes, apagar até esvaziar o campo e envio com número incompleto (bloqueado antes do POST).
 - Clone limpo do repositório seguido de `npm install` e `npm run build`.
 
 
